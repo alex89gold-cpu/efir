@@ -1,0 +1,27 @@
+{
+  "name": "ЭФИР — когда что идёт",
+  "short_name": "ЭФИР",
+  "description": "Расписание ТНТ и Пятницы с обратным отсчётом и напоминаниями",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#15131e",
+  "theme_color": "#15131e",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

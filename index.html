@@ -1,0 +1,1563 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ЭФИР">
+<meta name="theme-color" content="#0b0a10">
+<meta name="format-detection" content="telephone=no">
+<title>ЭФИР — когда что идёт</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23ff6fae'/%3E%3Cstop offset='1' stop-color='%238e7bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%23151024' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='3.4' fill='%23151024'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{
+  --bg:#0b0a10;
+  --text:#f6f3fa;
+  --muted:#a79fb5;
+  --dim:#7a7289;
+  --card:#15131e;
+  --card2:#1b1826;
+  --line:rgba(255,255,255,.075);
+  --line2:rgba(255,255,255,.13);
+  --nav:rgba(14,12,20,.82);
+  --pink:#ff7eb6;
+  --violet:#9b8cff;
+  --mint:#5fe0c4;
+  --amber:#ffc069;
+  --grad:linear-gradient(118deg,#ff7eb6 0%,#b98cff 52%,#8b9bff 100%);
+  --shadow:0 22px 46px -24px rgba(0,0,0,.9);
+  --r:22px;
+  --safe-t:env(safe-area-inset-top);
+  --safe-b:env(safe-area-inset-bottom);
+}
+html[data-theme="light"]{
+  --bg:#faf8fc;
+  --text:#231a2e;
+  --muted:#6c6179;
+  --dim:#968da3;
+  --card:#ffffff;
+  --card2:#fdf3f8;
+  --line:rgba(45,22,60,.085);
+  --line2:rgba(45,22,60,.15);
+  --nav:rgba(255,252,254,.9);
+  --pink:#d94f8b;
+  --violet:#7d5cf0;
+  --mint:#0aa88a;
+  --amber:#c8801a;
+  --shadow:0 18px 38px -26px rgba(70,30,90,.3);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.45;letter-spacing:-.011em;
+  min-height:100vh;min-height:100dvh;
+  padding-bottom:calc(96px + var(--safe-b));
+  overflow-x:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;left:-10%;right:-10%;top:-8%;height:58vh;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(42% 52% at 8% 4%,rgba(255,126,182,.17),transparent 70%),
+    radial-gradient(38% 46% at 94% 0%,rgba(155,140,255,.19),transparent 70%);
+}
+html[data-theme="light"] body::before{
+  background:
+    radial-gradient(42% 52% at 8% 4%,rgba(255,126,182,.26),transparent 70%),
+    radial-gradient(38% 46% at 94% 0%,rgba(155,140,255,.24),transparent 70%);
+}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:var(--pink);text-decoration:none}
+.view{padding:calc(14px + var(--safe-t)) 16px 0;max-width:560px;margin:0 auto}
+
+/* ---------- шапка ---------- */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;flex:none;box-shadow:0 8px 20px -10px rgba(255,126,182,.9)}
+.logo svg{width:20px;height:20px}
+.brand h1{font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.brand p{font-size:11.5px;color:var(--dim);margin-top:2px;font-weight:600;letter-spacing:.02em}
+.top-b{display:flex;gap:8px;flex:none}
+.ibtn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--muted);transition:.15s}
+.ibtn:active{transform:scale(.94);background:var(--card2)}
+.ibtn svg{width:17px;height:17px}
+
+/* ---------- карточки ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.h-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 2px 10px}
+.h-row h2{font-size:13px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.h-row .more{font-size:12.5px;font-weight:700;color:var(--violet)}
+.h-row:first-child{margin-top:2px}
+
+/* ---------- главная карточка «скоро» ---------- */
+.hero{position:relative;overflow:hidden;padding:0}
+.hero-bg{position:absolute;inset:0;opacity:.55;background-size:cover;background-position:center 22%;filter:saturate(1.15)}
+.hero-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,19,30,.62) 0%,rgba(21,19,30,.86) 38%,var(--card) 76%)}
+html[data-theme="light"] .hero-fade{background:linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.9) 40%,var(--card) 78%)}
+.hero-in{position:relative;padding:16px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:44px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.pill-live{background:rgba(255,126,182,.16);color:var(--pink);border:1px solid rgba(255,126,182,.3)}
+.pill-live i{width:6px;height:6px;border-radius:50%;background:var(--pink);animation:pulse 1.9s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.pill-soft{background:rgba(255,255,255,.08);color:var(--muted);border:1px solid var(--line)}
+html[data-theme="light"] .pill-soft{background:rgba(45,22,60,.05)}
+.hero-title{font-size:26px;font-weight:830;letter-spacing:-.035em;line-height:1.1;margin-bottom:8px}
+.hero-meta{font-size:13px;color:var(--muted);font-weight:600}
+.hero-meta b{color:var(--text);font-weight:750}
+.count{margin-top:14px;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+html[data-theme="light"] .count{background:rgba(45,22,60,.045)}
+.count-lbl{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.count-num{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.count-num span{font-size:27px;font-weight:830;letter-spacing:-.03em;line-height:1}
+.count-num em{font-size:12.5px;font-style:normal;color:var(--muted);font-weight:650}
+.count-num .sep{color:var(--dim);font-size:18px;font-weight:400;margin:0 1px}
+.count-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.09);margin-top:11px;overflow:hidden}
+html[data-theme="light"] .count-bar{background:rgba(45,22,60,.09)}
+.count-bar i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .6s}
+.hero-btns{display:flex;gap:9px;margin-top:14px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border-radius:14px;font-size:13.5px;font-weight:750;border:1px solid var(--line2);background:rgba(255,255,255,.055);transition:.15s}
+html[data-theme="light"] .btn{background:rgba(45,22,60,.04)}
+.btn:active{transform:scale(.975)}
+.btn svg{width:15px;height:15px}
+.btn-main{background:var(--grad);color:#1a1020;border:0;box-shadow:0 12px 26px -14px rgba(255,126,182,.85)}
+.btn.fav{flex:none;width:48px}
+.btn.fav.on{color:var(--amber);border-color:rgba(255,192,105,.4);background:rgba(255,192,105,.13)}
+.btn.fav.on svg{fill:var(--amber)}
+
+/* ---------- список передач ---------- */
+.day-lbl{display:flex;align-items:baseline;gap:8px;margin:20px 3px 9px}
+.day-lbl h3{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.day-lbl span{font-size:11.5px;color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.day-lbl .gap{flex:1;height:1px;background:var(--line);margin:0 2px 4px}
+.trow{display:flex;gap:12px;padding:12px 13px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;align-items:center;transition:.15s;position:relative}
+.trow:active{background:var(--card2)}
+.trow.mine{border-color:rgba(155,140,255,.28)}
+.trow.now{border-color:rgba(255,126,182,.4);background:linear-gradient(100deg,rgba(255,126,182,.1),var(--card) 62%)}
+.trow-time{flex:none;width:46px;font-variant-numeric:tabular-nums;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.trow-time small{display:block;font-size:10.5px;font-weight:650;color:var(--dim);margin-top:2px;letter-spacing:0}
+.trow-mid{flex:1;min-width:0}
+.trow-t{font-size:14px;font-weight:700;letter-spacing:-.02em;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.trow-s{font-size:11.5px;color:var(--dim);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px}
+.chdot{width:6px;height:6px;border-radius:50%;flex:none;opacity:.85}
+.seg-wide{display:flex;gap:4px;margin-bottom:12px}
+.seg-wide button{flex:1;padding:9px 4px;border-radius:11px;font-size:12.5px;font-weight:730;color:var(--muted);background:var(--card);border:1px solid var(--line);transition:.15s}
+.seg-wide button.on{background:var(--card2);color:var(--text);border-color:var(--line2);font-weight:800}
+.seg-wide button:active{transform:scale(.98)}
+.trow-go{flex:none;font-size:10.5px;font-weight:800;color:var(--amber);padding:3px 7px;border-radius:7px;background:rgba(255,192,105,.12);letter-spacing:.02em}
+.star{flex:none;width:30px;height:30px;display:grid;place-items:center;color:var(--dim);border-radius:9px;transition:.15s}
+.star:active{background:rgba(255,255,255,.06)}
+.star svg{width:17px;height:17px}
+.star.on{color:var(--amber)}
+.star.on svg{fill:var(--amber);stroke:var(--amber)}
+
+/* ---------- пустое состояние ---------- */
+.empty{text-align:center;padding:34px 18px;color:var(--dim)}
+.empty svg{width:40px;height:40px;opacity:.45;margin-bottom:12px}
+.empty p{font-size:13.5px;line-height:1.5;max-width:280px;margin:0 auto}
+
+/* ---------- «мои шоу» ---------- */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.stile{position:relative;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);aspect-ratio:1.15;transition:.15s}
+.stile:active{transform:scale(.98)}
+.stile-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.5}
+.stile-f{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,16,.1) 0%,rgba(11,10,16,.72) 62%,rgba(11,10,16,.94) 100%)}
+html[data-theme="light"] .stile-f{background:linear-gradient(180deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.75) 58%,rgba(255,255,255,.95) 100%)}
+.stile-in{position:absolute;inset:0;padding:11px;display:flex;flex-direction:column;justify-content:flex-end}
+.stile-t{font-size:13.5px;font-weight:790;letter-spacing:-.025em;line-height:1.2;margin-bottom:3px}
+.stile-w{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.stile-w.hot{color:var(--amber)}
+.stile .del{position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:8px;background:rgba(11,10,16,.5);display:grid;place-items:center;color:#fff;font-size:15px;line-height:1;backdrop-filter:blur(6px)}
+.stile-badge{position:absolute;top:8px;left:8px;font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:6px;background:rgba(255,126,182,.9);color:#1a1020;letter-spacing:.03em;text-transform:uppercase}
+
+/* ---------- вкладки ---------- */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:7px 14px calc(7px + var(--safe-b));background:var(--nav);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border-top:1px solid var(--line);display:flex;justify-content:center;gap:2px}
+.tab{flex:1;max-width:110px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;color:var(--dim);font-size:10px;font-weight:750;letter-spacing:.01em;transition:.15s}
+.tab svg{width:21px;height:21px}
+.tab.on{color:var(--pink)}
+.tab.on svg{stroke-width:2.15}
+.tab:active{background:rgba(255,255,255,.04)}
+
+/* ---------- шторка ---------- */
+.scrim{position:fixed;inset:0;background:rgba(6,5,10,.6);backdrop-filter:blur(3px);z-index:60;opacity:0;pointer-events:none;transition:.22s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--card);border-radius:26px 26px 0 0;padding:8px 16px calc(20px + var(--safe-b));max-height:88vh;overflow-y:auto;transform:translateY(102%);transition:transform .3s cubic-bezier(.32,.72,0,1);-webkit-overflow-scrolling:touch;box-shadow:0 -18px 50px -20px rgba(0,0,0,.7)}
+.sheet.on{transform:none}
+.grab{width:36px;height:4px;border-radius:99px;background:var(--line2);margin:4px auto 14px}
+.sh-h{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.sh-poster{width:64px;height:64px;border-radius:14px;background:var(--card2) center/cover;flex:none;border:1px solid var(--line)}
+.sh-h-t{flex:1;min-width:0;padding-top:2px}
+.sh-h-t h3{font-size:18px;font-weight:820;letter-spacing:-.03em;line-height:1.2}
+.sh-h-t p{font-size:12.5px;color:var(--muted);margin-top:4px;font-weight:600}
+.sh-desc{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 14px}
+.sh-when{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.slot{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.slot-d{flex:none;width:74px;font-size:12px;font-weight:800;letter-spacing:-.01em}
+.slot-d small{display:block;font-size:10px;color:var(--dim);font-weight:650;margin-top:1px;letter-spacing:0}
+.slot-t{flex:1;font-size:12.5px;color:var(--muted);font-weight:650}
+.slot-n{font-size:10.5px;color:var(--dim);font-weight:700;text-align:right;line-height:1.3;max-width:84px}
+.slot.cal{cursor:pointer}
+.slot.cal:active{background:rgba(255,255,255,.09)}
+.slot-btn{flex:none;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:9px;font-size:11.5px;font-weight:750;background:rgba(95,224,196,.13);color:var(--mint);border:1px solid rgba(95,224,196,.27)}
+.slot-btn svg{width:12px;height:12px}
+.sh-actions{display:flex;gap:9px}
+.sh-note{font-size:11.5px;line-height:1.5;color:var(--dim);margin-top:13px;text-align:center}
+
+/* ---------- похожие ---------- */
+.rel{display:flex;gap:9px;overflow-x:auto;padding:2px 0 4px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.rel::-webkit-scrollbar{display:none}
+.rel-c{flex:none;width:118px;border-radius:15px;overflow:hidden;background:var(--card2);border:1px solid var(--line);position:relative;aspect-ratio:.92}
+.rel-c:active{transform:scale(.97)}
+.rel-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55}
+.rel-f{position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(11,10,16,.88) 100%)}
+html[data-theme="light"] .rel-f{background:linear-gradient(180deg,transparent 20%,rgba(255,255,255,.92) 100%)}
+.rel-in{position:absolute;inset:0;padding:9px;display:flex;flex-direction:column;justify-content:flex-end}
+.rel-t{font-size:12px;font-weight:780;letter-spacing:-.02em;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rel-w{font-size:10px;color:var(--muted);font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rel-tag{position:absolute;top:7px;right:7px;font-size:8.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:5px;background:rgba(11,10,16,.62);color:#fff;backdrop-filter:blur(4px)}
+/* любимые шоу — золотая окантовка и метка */
+.rel-c.liked,.stile.liked{border-color:rgba(255,192,105,.5)}
+.rel-c.liked::after,.stile.liked::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1.5px solid rgba(255,192,105,.85);pointer-events:none}
+html[data-theme="light"] .rel-c.liked::after,html[data-theme="light"] .stile.liked::after{border-color:rgba(200,128,26,.75)}
+.liked-tag{position:absolute;top:7px;left:7px;font-size:8.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:5px;background:linear-gradient(118deg,var(--amber),#ff9d5c);color:#2b1a05;box-shadow:0 3px 10px -3px rgba(0,0,0,.5)}
+.trow.liked{border-color:rgba(255,192,105,.3);background:linear-gradient(100deg,rgba(255,192,105,.07),var(--card) 58%)}
+.trow.liked.now{background:linear-gradient(100deg,rgba(255,126,182,.12),rgba(255,192,105,.06) 40%,var(--card) 70%)}
+.liked-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--amber);margin-left:6px;vertical-align:middle;box-shadow:0 0 8px rgba(255,192,105,.7)}
+.h-sub{margin-left:auto;font-size:10.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+
+/* ---------- настройки ---------- */
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:0}
+.set-l{flex:1}
+.set-l b{display:block;font-size:14px;font-weight:700;letter-spacing:-.015em}
+.set-l small{display:block;font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.4}
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid var(--line);flex:none}
+html[data-theme="light"] .seg{background:rgba(45,22,60,.05)}
+.seg button{padding:6px 10px;border-radius:8px;font-size:12px;font-weight:750;color:var(--muted);transition:.15s}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 2px 8px -3px rgba(0,0,0,.5)}
+.toggle{width:48px;height:28px;border-radius:99px;background:var(--line2);position:relative;flex:none;transition:.2s}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.toggle.on{background:var(--mint)}
+.toggle.on::after{transform:translateX(20px)}
+.sync{display:flex;align-items:center;gap:8px;padding:11px 13px;border-radius:13px;background:var(--card2);border:1px solid var(--line);font-size:12px;font-weight:650;color:var(--muted);margin-top:12px}
+.sync i{width:6px;height:6px;border-radius:50%;background:var(--mint);flex:none}
+.sync.warn i{background:var(--amber)}
+.sync.bad i{background:#ff6b6b}
+
+/* ---------- тосты ---------- */
+.toast{position:fixed;left:50%;bottom:calc(104px + var(--safe-b));transform:translate(-50%,14px);z-index:80;padding:11px 17px;border-radius:13px;background:rgba(28,24,38,.97);color:#fff;font-size:12.5px;font-weight:650;box-shadow:0 14px 32px -14px rgba(0,0,0,.9);opacity:0;pointer-events:none;transition:.22s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+html[data-theme="light"] .toast{background:rgba(35,26,46,.96)}
+
+/* ---------- поиск ---------- */
+.search{display:flex;align-items:center;gap:9px;padding:11px 13px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+.search svg{width:16px;height:16px;color:var(--dim);flex:none}
+.search input{flex:1;border:0;background:none;color:var(--text);font:inherit;font-size:14px;outline:none;min-width:0}
+.search input::placeholder{color:var(--dim)}
+
+/* ---------- ждём премьеру ---------- */
+.want-wrap{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:11px}
+.wchip{display:inline-flex;align-items:center;gap:6px;padding:7px 10px 7px 12px;border-radius:11px;background:rgba(155,140,255,.13);border:1px solid rgba(155,140,255,.28);font-size:12.5px;font-weight:700;color:var(--violet)}
+.wchip button{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:13px;line-height:1;color:var(--muted)}
+.want-add{display:flex;gap:7px}
+.want-add input{flex:1;min-width:0;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:inherit;font-size:13px;outline:none}
+html[data-theme="light"] .want-add input{background:rgba(45,22,60,.04)}
+.want-add input::placeholder{color:var(--dim)}
+.want-add button{padding:10px 14px;border-radius:11px;background:var(--grad);color:#1a1020;font-size:13px;font-weight:780;flex:none}
+.want-hint{font-size:11px;line-height:1.45;color:var(--dim);margin-top:9px}
+
+/* ---------- скрытые шоу ---------- */
+.hidden-wrap{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.hchip{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted)}
+.hchip button{color:var(--mint);font-size:11.5px;font-weight:800}
+.more-day{display:block;width:100%;padding:11px;margin:0 0 9px;border-radius:13px;border:1px dashed var(--line2);background:none;font-size:12.5px;font-weight:700;color:var(--violet)}
+.srow{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:13px;background:var(--card);border:1px solid var(--line);margin-bottom:7px}
+.srow-img{width:42px;height:42px;border-radius:10px;background:var(--card2) center/cover;flex:none;border:1px solid var(--line)}
+.srow-mid{flex:1;min-width:0}
+.srow-t{font-size:13.5px;font-weight:720;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow-s{font-size:11px;color:var(--dim);font-weight:650;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+@media (max-width:359px){
+  .hero-title{font-size:23px}
+  .count-num span{font-size:23px}
+  .sgrid{gap:7px}
+  .stile-t{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ЭФИР — трекер её телешоу.
+   Данные: feed.json (обновляется раз в сутки через GitHub Actions).
+   Всё время внутри — UTC, на экран выводится в часовом поясе телефона.  */
+'use strict';
+
+const LS = 'efir_v5';
+
+// что не нравится — скрыто всегда, пока она не вернёт вручную
+const DEFAULT_HIDE = [
+  'реальныепацаны', 'горнолыжка', 'наножах', 'черныйсписок', 'черныйсписокнакухне',
+  'времязавтрака', 'комедиклаб', 'комедиклаб2026лучшее', 'женскийстендап', 'полярный',
+  'кндтртестовый'
+];
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- состояние ---------- */
+const DEFAULT_STATE = {
+  mine: [
+    { k: 'fri:t:ставканалюбовь', t: 'Ставка на любовь' },
+    { k: 'tnt:titany', t: 'Титаны' },
+    { k: 'tnt:xocu-na-tnt', t: 'Хочу на ТНТ' },
+    { k: 'tnt:zvezdy-v-afrike', t: 'Звёзды в джунглях' }
+  ],
+  favTitles: [],
+  // ждём премьеру — подхватится само, когда появится в сетке
+  want: ['Сокровища императора', 'Это нормально?', 'Мастер игры', 'Выживалити', 'Выжить в Стамбуле', 'Невеста. Экстра любовь'],
+  view: 'home',
+  theme: 'dark',
+  cal15: true,
+  calAt: true,
+  // 'n:' — скрыть по названию, иначе — по ключу шоу
+  hide: [],
+  hideGenres: ['mystic'],  // экстрасенсы ей не заходят
+  unhide: [],        // «вернуть» то, что скрыто по умолчанию
+  hideSport: true,   // спорт не любит — кроме «Титанов»
+  seenUpdate: ''
+};
+
+// её шоу — подсвечиваем в списках и плитках
+const LIKED_KEYS = [
+  'fri:t:ставканалюбовь', 'tnt:titany', 'tnt:xocu-na-tnt',
+  'tnt:odnajdi-v-rossii', 'tnt:zvezdy-v-afrike'
+];
+const LIKED_RE = /(бузов|ставканалюбовь|титаны|хочунатнт|однаждывроссии|звездывджунглях|звездывафрике|сокровищаимператора|этонормально|мастеригры|выживалити|выжитьвстамбуле|невестаэкстралюбовь)/;
+
+// какие фильмы считать комедиями (остальное — боевики и триллеры — сюда не берём)
+const FILM_COMEDY = [
+  'такси3', 'такси4', 'такси5', 'гномыновогоднийбеспредел',
+  'реальныепарни', 'комедиклаб2026лучшее'
+];
+const FILM_COMEDY_RE = /^(такси|елки|гномы|камеди|комеди|холоп|батя|чебурашка|последнийбогатырь|любовь)/;
+
+// постеры для шоу, которых сейчас нет в сетке (чтобы «Мои» не были пустыми)
+const COVERS = {
+  'сокровищаимператора': 'https://tnt-online.ru/storage/media/190626/conversions/4rJazLTTdomXirn03jf69oqI12if1MhOFANKgsyS-optimized_orig.jpg',
+  'этонормально': 'https://tnt-online.ru/storage/media/190740/conversions/lqADrUEt7HnkCk3yZMpt1EoGbvHfB8fJ4B3cHdor-optimized_orig.jpg',
+  'выжитьвстамбуле': 'https://tnt-online.ru/storage/media/189997/conversions/tcR66mDjOzx9OB7jOBNs6amWA5jbX2T3HOWDKhiV-optimized_orig.jpg',
+  'невестаэкстралюбовь': 'https://tnt-online.ru/storage/media/190856/conversions/gdLEIFNNUTt2NOPAt0e6WL2y7613ZyzNDiu4Mc3K-optimized_orig.jpg',
+  'мастеригры': 'https://tnt-online.ru/storage/media/191984/conversions/Bt3ZgqN5e0VFg8bfVQX6jV1VoZUrd7cxVrHSj9cE-optimized_orig.jpg',
+  'звёздывджунглях': 'https://tnt-online.ru/storage/media/192107/conversions/Wt4q556WnYH5qtVxK4SAVDwFM6t0sP67i4wq2l5o-optimized_orig.jpg'
+};
+
+let S = loadState();
+let FEED = null;
+let FEED_ERROR = null;
+let TICK = null;
+let SHEET_KEY = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LS);
+    if (!raw) return Object.assign({}, DEFAULT_STATE);
+    return Object.assign({}, DEFAULT_STATE, JSON.parse(raw));
+  } catch (e) { return Object.assign({}, DEFAULT_STATE); }
+}
+function save() {
+  try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {}
+}
+
+/* ---------- работа со временем ---------- */
+const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const MONTHS_N = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+const WD = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+const WD_S = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+const WD_R = ['в воскресенье', 'в понедельник', 'во вторник', 'в среду', 'в четверг', 'в пятницу', 'в субботу'];
+
+const P2 = n => String(n).padStart(2, '0');
+const hm = d => P2(d.getHours()) + ':' + P2(d.getMinutes());
+const dayKey = d => d.getFullYear() + '-' + P2(d.getMonth() + 1) + '-' + P2(d.getDate());
+const startOfDay = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+const daysBetween = (a, b) => Math.round((startOfDay(b) - startOfDay(a)) / 864e5);
+
+function dayLabel(d) {
+  const n = daysBetween(new Date(), d);
+  if (n === 0) return 'Сегодня';
+  if (n === 1) return 'Завтра';
+  if (n === 2) return 'Послезавтра';
+  if (n === -1) return 'Вчера';
+  return WD[d.getDay()][0].toUpperCase() + WD[d.getDay()].slice(1) + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()];
+}
+function shortDay(d) {
+  const n = daysBetween(new Date(), d);
+  if (n === 0) return 'сегодня';
+  if (n === 1) return 'завтра';
+  return d.getDate() + ' ' + MONTHS[d.getMonth()];
+}
+
+/* «через 2 дня 3 часа» */
+function humanGap(ms) {
+  if (ms < 0) ms = 0;
+  const m = Math.floor(ms / 6e4);
+  const d = Math.floor(m / 1440);
+  const h = Math.floor((m % 1440) / 60);
+  const mm = m % 60;
+  if (d > 0) {
+    const parts = [d + ' ' + plural(d, 'день', 'дня', 'дней')];
+    if (h) parts.push(h + ' ' + plural(h, 'час', 'часа', 'часов'));
+    return parts.join(' ');
+  }
+  if (h > 0) {
+    const parts = [h + ' ' + plural(h, 'час', 'часа', 'часов')];
+    if (mm) parts.push(mm + ' ' + plural(mm, 'минута', 'минуты', 'минут'));
+    return parts.join(' ');
+  }
+  if (mm > 0) return mm + ' ' + plural(mm, 'минута', 'минуты', 'минут');
+  return 'меньше минуты';
+}
+function plural(n, one, few, many) {
+  const a = Math.abs(n) % 100, b = a % 10;
+  if (a > 10 && a < 20) return many;
+  if (b > 1 && b < 5) return few;
+  if (b === 1) return one;
+  return many;
+}
+/* короткая подпись «2 д 3 ч» */
+function shortGap(ms) {
+  if (ms < 0) ms = 0;
+  const m = Math.floor(ms / 6e4), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
+  if (m < 1) return 'меньше минуты';
+  if (d > 0) return d + ' д ' + h + ' ч';
+  if (h > 0) return h + ' ч ' + (m % 60) + ' мин';
+  return Math.max(1, m) + ' мин';
+}
+
+/* ---------- загрузка расписания ---------- */
+function applyFeed(j, isOffline) {
+  FEED = j;
+  FEED.shows.forEach(sh => { sh._s = new Date(sh.s); sh._e = new Date(sh.e); });
+  FEED.catalog = FEED.catalog || {};
+  FEED_ERROR = isOffline ? 'offline' : null;
+  return true;
+}
+async function loadFeed(force) {
+  // встроенное расписание (автономный файл) — работает без интернета и без сервера
+  const embedded = window.__EFIR_FEED__;
+  if (embedded && Array.isArray(embedded.shows)) {
+    applyFeed(embedded, false);
+    return true;
+  }
+  const url = 'feed.json' + (force ? '?t=' + Date.now() : '');
+  try {
+    const r = await fetch(url, { cache: force ? 'reload' : 'default' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (!j || !Array.isArray(j.shows)) throw new Error('bad feed');
+    applyFeed(j, false);
+    try { localStorage.setItem(LS + '_feed', JSON.stringify(j)); } catch (e) {}
+    return true;
+  } catch (e) {
+    // офлайн — берём последнюю сохранённую копию
+    try {
+      const raw = localStorage.getItem(LS + '_feed');
+      if (raw) {
+        const j = JSON.parse(raw);
+        applyFeed(j, true);
+        return true;
+      }
+    } catch (e2) {}
+    FEED_ERROR = (location.protocol === 'file:') ? 'file' : String(e.message || e);
+    return false;
+  }
+}
+
+/* ---------- выборки ---------- */
+const TITANY = 'tnt:titany';
+const CHANNEL_NAME = { tnt: 'ТНТ', fri: 'Пятница' };
+const CHANNEL_COLOR = { tnt: '#ff7eb6', fri: '#ffd166' };
+function isHidden(s) {
+  const k = showKey(s);
+  if (S.hide.includes(k)) return true;
+  if (hiddenByTitle(normTitle(s.t), normTitle(showTitle(s)))) return true;
+  if ((S.hideGenres || []).includes(s.g)) return true;
+  // спорт скрываем, но «Титаны» оставляем — она их любит
+  if (S.hideSport && s.g === 'sport' && k !== TITANY) return true;
+  return false;
+}
+function hiddenByTitle(...names) {
+  const un = S.unhide || [];
+  for (const n of names) {
+    if (!n) continue;
+    if (un.includes('n:' + n)) continue;
+    if (DEFAULT_HIDE.includes(n)) return true;
+    if (S.hide.some(h => h.startsWith('n:') && h.slice(2) === n)) return true;
+  }
+  return false;
+}
+const sortedShows = () => (FEED ? FEED.shows.filter(s => !isHidden(s)) : []);
+function upcoming(fromMs, limit) {
+  const now = fromMs || Date.now();
+  const list = sortedShows().filter(s => s._e.getTime() > now);
+  return limit ? list.slice(0, limit) : list;
+}
+function nextOf(key, fromMs) {
+  const now = fromMs || Date.now();
+  return sortedShows().find(s => showKey(s) === key && s._e.getTime() > now) || null;
+}
+function showKey(s) { return s.k || ('t:' + normTitle(s.t)); }
+function normTitle(t) {
+  return String(t).toLowerCase().replace(/ё/g, 'е').replace(/\(.*?\)/g, '').replace(/[^а-яa-z0-9]/g, '');
+}
+
+/* её любимые шоу: «Ставка на любовь», «Титаны», «Хочу на ТНТ», «Однажды в России», «Звёзды в джунглях» */
+function isLiked(s) {
+  const k = showKey(s);
+  if (LIKED_KEYS.includes(k)) return true;
+  return LIKED_RE.test(normTitle(s.t)) || LIKED_RE.test(normTitle(showTitle(s)));
+}
+function isLikedKey(k) {
+  if (LIKED_KEYS.includes(k)) return true;
+  const c = FEED && FEED.catalog[k];
+  return !!c && LIKED_RE.test(normTitle(c.t));
+}
+function isLikedTitle(t) {
+  return !!t && (LIKED_KEYS.includes('t:' + normTitle(t)) || LIKED_RE.test(normTitle(t)));
+}
+
+/* фильм-комедия (не сериал и не шоу) — показываем как дополнение */
+function isFilmComedy(k) {
+  const c = FEED && FEED.catalog[k];
+  if (!c || c.g !== 'movie') return false;
+  const nt = normTitle(c.t);
+  return FILM_COMEDY.includes(nt) || FILM_COMEDY_RE.test(nt);
+}
+function isFilmKey(k) {
+  const c = FEED && FEED.catalog[k];
+  return !!c && c.g === 'movie';
+}
+/* «Однажды в России» — идёт в дополнение, если уже не в «Моих» */
+function isOdnajdi(k) {
+  const c = FEED && FEED.catalog[k];
+  return !!c && /однаждывроссии/.test(normTitle(c.t));
+}
+
+function isMine(s) {
+  const k = showKey(s);
+  return S.mine.some(m => m.k === k || (!m.k && normTitle(m.t) === normTitle(s.t))) || S.favTitles.includes(k);
+}
+function showMeta(s) {
+  const k = showKey(s);
+  return FEED.catalog[k] || { t: s.t, g: s.g, d: '', i: '' };
+}
+function showTitle(s) {
+  const c = FEED && FEED.catalog[showKey(s)];
+  return (c && c.t) || s.t;
+}
+
+/* ---------- «похожие» ---------- */
+const GENRE_HUMAN = {
+  humor: 'юмор', talent: 'таланты', reality: 'реалити', mystic: 'мистика',
+  series: 'сериалы', sport: 'спорт', other: 'ТВ', movie: 'кино', morning: 'утро',
+  love: 'про любовь', adventure: 'приключения', news: 'новости'
+};
+function keyVisible(k) {
+  const c = FEED && FEED.catalog[k];
+  if (!c) return true;
+  if (S.hide.includes(k)) return false;
+  if (hiddenByTitle(normTitle(c.t))) return false;
+  if ((S.hideGenres || []).includes(c.g)) return false;
+  if (S.hideSport && c.g === 'sport' && k !== TITANY) return false;
+  return true;
+}
+function similarTo(key, limit) {
+  if (!FEED) return [];
+  const base = FEED.catalog[key];
+  if (!base) return [];
+  const g = base.g;
+  const now = Date.now();
+  // только то, что действительно будет в эфире — иначе напоминать не о чем
+  const allowed = k => keyVisible(k) && !!nextOf(k, now);
+  const out = [];
+  // сначала свой жанр (романтика к романтике, приключения к приключениям)
+  for (const k of Object.keys(FEED.catalog)) {
+    if (k === key || !allowed(k)) continue;
+    if (FEED.catalog[k].g === g) out.push(k);
+  }
+  // потом близкие жанры
+  const near = { love: ['reality', 'talent'], adventure: ['reality', 'talent'], talent: ['adventure', 'humor'], reality: ['adventure', 'love'] }[g] || [];
+  for (const ng of near) {
+    for (const k of Object.keys(FEED.catalog)) {
+      if (out.includes(k) || k === key || !allowed(k)) continue;
+      if (FEED.catalog[k].g === ng) out.push(k);
+    }
+    if (out.length >= limit) break;
+  }
+  return out.slice(0, limit || 6);
+}
+
+/* ---------- экраны ---------- */
+// главная карточка: её шоу в приоритете, но не в ущерб «что идёт сейчас»
+function heroShow(now) {
+  const up = upcoming(now);
+  const live = up.filter(s => s._s.getTime() <= now && s._e.getTime() > now);
+  const liveMine = live.find(isMine);
+  if (liveMine) return liveMine;
+  // её шоу в ближайшие 12 часов — важнее чужого «сейчас в эфире»
+  const mineSoon = up.find(s => isMine(s) && s._s.getTime() - now < 12 * 36e5);
+  if (mineSoon) return mineSoon;
+  if (live.length) return live[0];
+  const nextMine = up.find(isMine);
+  return nextMine || up[0] || null;
+}
+function viewHome() {
+  const now = Date.now();
+  const up = upcoming(now);
+  const next = heroShow(now);
+  const mineShows = mineList(now);
+
+  let hero = '';
+  if (next) {
+    const meta = showMeta(next);
+    const live = next._s.getTime() <= now;
+    const gap = next._s.getTime() - now;
+    const prog = live ? Math.min(100, ((now - next._s.getTime()) / (next._e.getTime() - next._s.getTime())) * 100) : 0;
+    const left = live ? next._e.getTime() - now : gap;
+    const star = isMine(next);
+
+    hero = `<section class="card hero">
+      ${meta.i ? `<div class="hero-bg" style="background-image:url('${esc(meta.i)}')"></div><div class="hero-fade"></div>` : ''}
+      <div class="hero-in">
+        <div class="hero-top">
+          ${live ? '<span class="pill pill-live"><i></i>сейчас в эфире</span>' : '<span class="pill pill-soft">дальше в эфире</span>'}
+          <span class="pill pill-soft"><span class="chdot" style="background:${CHANNEL_COLOR[next.c] || '#888'};margin-right:5px"></span>${esc(CHANNEL_NAME[next.c] || 'ТВ')}</span>
+        </div>
+        <h2 class="hero-title">${esc(showTitle(next))}</h2>
+        <div class="hero-meta">
+          <b>${hm(next._s)}</b> · ${esc(dayLabel(next._s))}${next.n ? ' · ' + esc(next.n) : ''}
+        </div>
+        <div class="count">
+          <div class="count-lbl">${live ? 'до конца передачи' : 'до начала'}</div>
+          <div class="count-num" id="countNum">${gapHtml(left, live)}</div>
+          ${live ? `<div class="count-bar"><i style="width:${prog.toFixed(1)}%"></i></div>` : ''}
+        </div>
+        <div class="hero-btns">
+          <button class="btn btn-main" data-act="cal" data-id="${esc(next.id)}">${icoCal()}В календарь</button>
+          <button class="btn btn-more" data-act="open" data-id="${esc(next.id)}">Подробнее</button>
+          <button class="btn fav ${star ? 'on' : ''}" data-act="star" data-id="${esc(next.id)}" aria-label="В мои шоу">${icoStar()}</button>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  // мои шоу — горизонтально
+  let mineRow = '';
+  if (mineShows.length) {
+    mineRow = `<div class="h-row"><h2>Мои шоу</h2><button class="more" data-act="go" data-view="mine">все →</button></div>
+    <div class="rel">${mineShows.map(m => {
+      const gap = m.next ? m.next._s.getTime() - now : null;
+      const hot = gap != null && gap < 864e5;
+      const live = m.next && m.next._s.getTime() <= now;
+      const liked = isLikedKey(m.key || '') || isLikedTitle(m.meta.t || m.title) || (m.next && isLiked(m.next));
+      return `<button class="rel-c ${liked ? 'liked' : ''}" data-act="open" data-id="${m.next ? esc(m.next.id) : ''}" ${m.next ? '' : 'disabled'}>
+        ${m.meta.i ? `<div class="rel-bg" style="background-image:url('${esc(m.meta.i)}')"></div>` : ''}
+        <div class="rel-f"></div>
+        <div class="rel-in">
+          <div class="rel-t">${esc(m.meta.t)}</div>
+          <div class="rel-w" style="${hot ? 'color:var(--amber)' : ''}">${m.next ? (live ? 'сейчас' : 'через ' + shortGap(gap)) : 'ждём премьеру'}</div>
+        </div>
+        ${liked ? '<div class="liked-tag">любимое</div>' : ''}
+      </button>`;
+    }).join('')}</div>`;
+  }
+
+  // «Дополнительно»: комедии-фильмы (не сериалы и не шоу) + «Однажды в России»
+  let extraRow = '';
+  const extraKeys = Object.keys(FEED ? FEED.catalog : {})
+    .filter(k => keyVisible(k) && !isMine({ k }))
+    .filter(k => isFilmComedy(k) || isOdnajdi(k))
+    .map(k => ({ k, ...FEED.catalog[k], next: nextOf(k, now) }))
+    .filter(x => x.next && (x.next._s.getTime() - now) < 10 * 864e5)
+    .sort((a, b) => a.next._s - b.next._s);
+  if (extraKeys.length) {
+    extraRow = `<div class="h-row"><h2>Дополнительно</h2><span class="h-sub">фильмы и комедии</span></div>
+    <div class="rel">${extraKeys.slice(0, 12).map(c => {
+      const gap = c.next._s.getTime() - now;
+      const film = isFilmKey(c.k);
+      return `<button class="rel-c" data-act="open" data-id="${esc(c.next.id)}">
+        ${c.i ? `<div class="rel-bg" style="background-image:url('${esc(c.i)}')"></div>` : ''}
+        <div class="rel-f"></div>
+        <div class="rel-in">
+          <div class="rel-t">${esc(c.t)}</div>
+          <div class="rel-w" style="${gap < 864e5 ? 'color:var(--amber)' : ''}">${gap <= 0 ? 'сейчас' : shortGap(gap)}</div>
+        </div>
+        ${film ? '<div class="rel-tag">фильм</div>' : ''}
+      </button>`;
+    }).join('')}</div>`;
+  }
+
+  // сегодня / ближайшие дни
+  let daysHtml = '';
+  const groups = groupByDay(up);
+  const keys = Object.keys(groups).slice(0, 4);
+  for (const dk of keys) {
+    const list = collapseRuns(groups[dk]);
+    const d = list[0]._s;
+    daysHtml += `<div class="day-lbl"><h3>${esc(dayLabel(d))}</h3><span>${list.length} ${plural(list.length, 'передача', 'передачи', 'передач')}</span><div class="gap"></div></div>`;
+    daysHtml += list.slice(0, 6).map(s => trowHtml(s, now)).join('');
+    if (list.length > 6) {
+      daysHtml += `<button class="more-day" data-act="day" data-day="${dk}">ещё ${list.length - 6} ${plural(list.length - 6, 'передача', 'передачи', 'передач')} →</button>`;
+    }
+  }
+  if (!up.length) {
+    const msg = FEED_ERROR === 'file'
+      ? 'Файл открыт с диска — браузер не даёт ему прочитать расписание. Откройте версию «efir-офлайн.html» или ссылку сайта.'
+      : 'Программа ещё не загрузилась. Проверьте интернет и обновите — расписание подтянется.';
+    daysHtml = `<div class="empty">${icoTv()}<p>${msg}</p></div>`;
+  }
+
+  return `
+  <div class="top">
+    <div class="brand">
+      <div class="logo">${icoLogo()}</div>
+      <div><h1>ЭФИР</h1><p>ТНТ и Пятница</p></div>
+    </div>
+    <div class="top-b">
+      <button class="ibtn" data-act="refresh" aria-label="Обновить">${icoRefresh()}</button>
+      <button class="ibtn" data-act="theme" aria-label="Тема">${S.theme === 'dark' ? icoSun() : icoMoon()}</button>
+    </div>
+  </div>
+  ${hero}
+  ${mineRow}
+  ${extraRow}
+  <div id="daysWrap">${daysHtml}</div>
+  ${tabbar('home')}`;
+}
+
+function gapHtml(ms, live) {
+  if (ms < 6e4) {
+    const sec = Math.max(0, Math.floor(ms / 1000));
+    return `<span>${sec}</span><em>${plural(sec, 'секунда', 'секунды', 'секунд')}</em>`;
+  }
+  if (live) {
+    const m = Math.floor(ms / 6e4), h = Math.floor(m / 60);
+    if (h > 0) return `<span>${h}</span><em>ч</em><span>${m % 60}</span><em>мин</em>`;
+    return `<span>${m}</span><em>${plural(m, 'минута', 'минуты', 'минут')}</em>`;
+  }
+  const m = Math.floor(ms / 6e4), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+  if (d > 0) {
+    let out = `<span>${d}</span><em>${plural(d, 'день', 'дня', 'дней')}</em>`;
+    if (h) out += `<span class="sep">·</span><span>${h}</span><em>${plural(h, 'час', 'часа', 'часов')}</em>`;
+    return out;
+  }
+  if (h > 0) {
+    let out = `<span>${h}</span><em>${plural(h, 'час', 'часа', 'часов')}</em>`;
+    if (mm) out += `<span class="sep">·</span><span>${mm}</span><em>${plural(mm, 'минута', 'минуты', 'минут')}</em>`;
+    return out;
+  }
+  return `<span>${mm}</span><em>${plural(mm, 'минута', 'минуты', 'минут')}</em>`;
+}
+
+/* склеиваем подряд идущие серии одного шоу в один блок */
+function collapseRuns(list) {
+  const out = [];
+  for (const s of list) {
+    const prev = out[out.length - 1];
+    if (prev && prev.k === s.k && (s._s.getTime() - prev._e.getTime()) <= 90 * 1e3) {
+      prev._e = s._e;
+      prev._lastId = s.id;
+      prev.runs = (prev.runs || 1) + 1;
+      if (s.n) prev._lastN = s.n;
+    } else {
+      out.push(Object.assign(Object.create(Object.getPrototypeOf(s)), s, { runs: 1 }));
+    }
+  }
+  return out;
+}
+
+function trowHtml(s, now) {
+  const meta = showMeta(s);
+  const live = s._s.getTime() <= now && s._e.getTime() > now;
+  const mine = isMine(s);
+  const liked = isLiked(s);
+  const ch = CHANNEL_NAME[s.c] || 'ТВ';
+  const runs = s.runs || 1;
+  const sub = runs > 1
+    ? `${runs} ${plural(runs, 'серия', 'серии', 'серий')} подряд`
+    : (s.n || '');
+  return `<div class="trow ${mine ? 'mine' : ''} ${liked ? 'liked' : ''} ${live ? 'now' : ''}" data-act="open" data-id="${esc(s.id)}">
+    <div class="trow-time">${hm(s._s)}${live ? '<small style="color:var(--pink)">сейчас</small>' : `<small>${hm(s._e)}</small>`}</div>
+    <div class="trow-mid">
+      <div class="trow-t">${esc(showTitle(s))}${liked ? '<span class="liked-dot" aria-label="любимое"></span>' : ''}</div>
+      <div class="trow-s"><span class="chdot" style="background:${CHANNEL_COLOR[s.c] || '#888'}"></span>${esc(ch)}${sub ? ' · ' + esc(sub) : ''}</div>
+    </div>
+    <button class="star ${mine ? 'on' : ''}" data-act="star" data-id="${esc(s.id)}" aria-label="В мои шоу">${icoStar()}</button>
+  </div>`;
+}
+
+function groupByDay(list) {
+  const g = {};
+  list.forEach(s => {
+    const k = dayKey(s._s);
+    (g[k] = g[k] || []).push(s);
+  });
+  return g;
+}
+
+function mineList(now) {
+  const items = [];
+  const seen = new Set();
+  const cover = t => COVERS[normTitle(t)] || '';
+
+  // 1) то, что она отметила
+  for (const m of S.mine) {
+    const key = m.k || ('t:' + normTitle(m.t));
+    const next = nextOf(key, now) || findByName(m.t, now);
+    let meta = next ? showMeta(next) : ((FEED && FEED.catalog[m.k]) || { t: m.t, g: 'other', d: '', i: '' });
+    if (!meta.i && cover(m.t)) meta = Object.assign({}, meta, { i: cover(m.t) });
+    items.push({ key: m.k, title: m.t, meta, next, want: false });
+    seen.add(normTitle(m.t));
+  }
+
+  // 2) «жду премьеру» — показываем даже если в сетке пока нет
+  for (const w of S.want) {
+    const nt = normTitle(w);
+    if (seen.has(nt)) continue;
+    const hit = findByName(w, now);
+    if (hit) {
+      const meta = Object.assign({}, showMeta(hit));
+      if (!meta.i && cover(w)) meta.i = cover(w);
+      items.push({ key: showKey(hit), title: w, meta, next: hit, want: true });
+    } else {
+      items.push({ key: 't:' + nt, title: w, meta: { t: w, g: 'love', d: '', i: cover(w) }, next: null, want: true });
+    }
+    seen.add(nt);
+  }
+  return items;
+}
+function findByName(name, now) {
+  const nt = normTitle(name);
+  if (!nt) return null;
+  return sortedShows().find(s => s._e.getTime() > (now || Date.now()) && normTitle(s.t).indexOf(nt) === 0) || null;
+}
+
+function viewMine() {
+  const now = Date.now();
+  const list = mineList(now);
+  let body;
+  if (!list.length) {
+    body = `<div class="empty">${icoStar()}<p>Пока пусто. Отмечайте звёздочкой то, что она смотрит — шоу появятся здесь с обратным отсчётом.</p></div>`;
+  } else {
+    body = `<div class="sgrid">${list.map(m => {
+      const gap = m.next ? m.next._s.getTime() - now : null;
+      const live = m.next && m.next._s.getTime() <= now;
+      const hot = gap != null && gap < 864e5;
+      return `<div class="stile ${isLikedKey(m.key || '') || isLikedTitle(m.meta.t || m.title) || (m.next && isLiked(m.next)) ? 'liked' : ''}" data-act="open" data-id="${m.next ? esc(m.next.id) : ''}">
+        ${m.meta.i ? `<div class="stile-bg" style="background-image:url('${esc(m.meta.i)}')"></div>` : ''}
+        <div class="stile-f"></div>
+        ${live ? '<div class="stile-badge">в эфире</div>' : ''}
+        ${isLikedKey(m.key || '') || isLikedTitle(m.meta.t || m.title) || (m.next && isLiked(m.next)) ? '<div class="liked-tag">любимое</div>' : ''}
+        <button class="del" data-act="unstar" data-key="${esc(m.key)}" data-title="${esc(m.title)}" aria-label="Убрать">×</button>
+        <div class="stile-in">
+          <div class="stile-t">${esc(m.meta.t || m.title)}</div>
+          <div class="stile-w ${hot ? 'hot' : ''}">${m.next ? (live ? 'сейчас в эфире' : 'через ' + shortGap(gap)) : 'ждём премьеру'}</div>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+  }
+
+  // поиск по всему каталогу
+  const all = Object.keys(FEED ? FEED.catalog : {})
+    .filter(keyVisible)
+    .map(k => ({ k, ...FEED.catalog[k] }));
+  const otherKeys = all.filter(c => !S.mine.some(m => m.k === c.k) && !S.want.some(w => normTitle(w) === normTitle(c.t)));
+  let suggest = '';
+  if (otherKeys.length) {
+    suggest = `<div class="h-row"><h2>Добавить в мои</h2></div>
+    <div class="sgrid">${otherKeys.slice(0, 20).map(c => `
+      <div class="stile" data-act="add" data-key="${esc(c.k)}" data-title="${esc(c.t)}">
+        ${c.i ? `<div class="stile-bg" style="background-image:url('${esc(c.i)}')"></div>` : ''}
+        <div class="stile-f"></div>
+        <div class="stile-in">
+          <div class="stile-t">${esc(c.t)}</div>
+          <div class="stile-w">+ добавить</div>
+        </div>
+      </div>`).join('')}</div>`;
+  }
+
+  // ждём премьеру — свои названия руками
+  const wantChips = S.want.map(w => `<span class="wchip">${esc(w)}<button data-act="unwant" data-title="${esc(w)}" aria-label="Убрать">×</button></span>`).join('');
+  const wantBlock = `<div class="h-row"><h2>Ждём премьеру</h2></div>
+    <div class="card">
+      <div class="want-wrap">${wantChips || '<span style="font-size:12.5px;color:var(--dim)">Пока пусто</span>'}</div>
+      <div class="want-add">
+        <input id="wantInput" placeholder="Название шоу" autocomplete="off">
+        <button data-act="wantAdd">Добавить</button>
+      </div>
+      <div class="want-hint">Приложение само подхватит шоу, как только оно появится в сетке ТНТ, и покажет обратный отсчёт.</div>
+    </div>`;
+
+  return `
+  <div class="top">
+    <div class="brand"><div class="logo">${icoLogo()}</div><div><h1>Мои шоу</h1><p>${list.length ? list.length + ' ' + plural(list.length, 'шоу', 'шоу', 'шоу') + ' под наблюдением' : 'отметьте любимые'}</p></div></div>
+  </div>
+  ${body}
+  ${suggest}
+  ${wantBlock}
+  ${tabbar('mine')}`;
+}
+
+function viewGenre() {
+  const now = Date.now();
+  const g = S.genre || 'humor';
+  const keys = Object.keys(FEED ? FEED.catalog : {})
+    .filter(k => FEED.catalog[k].g === g && keyVisible(k))
+    .map(k => ({ k, ...FEED.catalog[k], next: nextOf(k, now) }))
+    .filter(x => x.next)
+    .sort((a, b) => a.next._s - b.next._s);
+
+  const title = g === 'humor' ? 'Комедии и юмор' : (GENRE_HUMAN[g] ? 'Жанр: ' + GENRE_HUMAN[g] : 'Подборка');
+  let body;
+  if (!keys.length) {
+    body = `<div class="empty">${icoTv()}<p>В этом жанре сейчас ничего не идёт.</p></div>`;
+  } else {
+    body = `<div class="sgrid">${keys.map(c => {
+      const gap = c.next._s.getTime() - now;
+      const live = c.next._s.getTime() <= now;
+      return `<div class="stile" data-act="open" data-id="${esc(c.next.id)}">
+        ${c.i ? `<div class="stile-bg" style="background-image:url('${esc(c.i)}')"></div>` : ''}
+        <div class="stile-f"></div>
+        ${live ? '<div class="stile-badge">в эфире</div>' : ''}
+        <div class="stile-in">
+          <div class="stile-t">${esc(c.t)}</div>
+          <div class="stile-w ${gap < 864e5 ? 'hot' : ''}">${live ? 'сейчас в эфире' : 'через ' + shortGap(gap)}</div>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+  }
+
+  return `
+  <div class="top">
+    <div class="brand"><div class="logo">${icoLogo()}</div><div><h1>${esc(title)}</h1><p>${keys.length} ${plural(keys.length, 'шоу', 'шоу', 'шоу')}</p></div></div>
+    <div class="top-b"><button class="ibtn" data-act="go" data-view="home" aria-label="Назад">${icoBack()}</button></div>
+  </div>
+  ${body}
+  ${tabbar('home')}`;
+}
+
+function viewAll() {
+  const now = Date.now();
+  const chFilter = S.chFilter || 'all';
+  let up = upcoming(now);
+  if (chFilter !== 'all') up = up.filter(s => s.c === chFilter);
+  const groups = groupByDay(up);
+  let body = '';
+  for (const dk of Object.keys(groups)) {
+    const list = collapseRuns(groups[dk]);
+    body += `<div class="day-lbl"><h3>${esc(dayLabel(list[0]._s))}</h3><span>${list.length}</span><div class="gap"></div></div>`;
+    body += list.map(s => trowHtml(s, now)).join('');
+  }
+  const seg = `<div class="seg-wide">
+    <button class="${chFilter === 'all' ? 'on' : ''}" data-act="chf" data-ch="all">Оба</button>
+    <button class="${chFilter === 'tnt' ? 'on' : ''}" data-act="chf" data-ch="tnt">ТНТ</button>
+    <button class="${chFilter === 'fri' ? 'on' : ''}" data-act="chf" data-ch="fri">Пятница</button>
+  </div>`;
+  const days = FEED ? Math.max(...(FEED.channels || []).map(c => c.days || 0)) : 0;
+  return `
+  <div class="top">
+    <div class="brand"><div class="logo">${icoLogo()}</div><div><h1>Вся сетка</h1><p>ТНТ и Пятница · ${days} дн.</p></div></div>
+    <div class="top-b"><button class="ibtn" data-act="refresh" aria-label="Обновить">${icoRefresh()}</button></div>
+  </div>
+  ${seg}
+  <div class="search">${icoSearch()}<input id="q" placeholder="Поиск по названию" autocomplete="off"></div>
+  <div id="allList">${body || `<div class="empty">${icoTv()}<p>Пока нет данных о программе.</p></div>`}</div>
+  ${tabbar('all')}`;
+}
+
+function viewMore() {
+  const last = FEED ? FEED.generated : null;
+  const when = last ? new Date(last) : null;
+  const hours = when ? Math.round((Date.now() - when.getTime()) / 36e5) : null;
+  const fresh = hours != null ? (hours < 1 ? 'только что' : hours < 24 ? hours + ' ' + plural(hours, 'час', 'часа', 'часов') + ' назад' : Math.floor(hours / 24) + ' ' + plural(Math.floor(hours / 24), 'день', 'дня', 'дней') + ' назад') : '—';
+  const syncCls = FEED_ERROR === 'offline' ? 'warn' : FEED_ERROR ? 'bad' : '';
+
+  return `
+  <div class="top">
+    <div class="brand"><div class="logo">${icoLogo()}</div><div><h1>Настройки</h1><p>напоминания и вид</p></div></div>
+  </div>
+
+  <div class="h-row"><h2>Напоминания</h2></div>
+  <div class="card">
+    <div class="set-row">
+      <div class="set-l"><b>За 15 минут</b><small>iPhone предупредит заранее, даже если приложение закрыто</small></div>
+      <button class="toggle ${S.cal15 ? 'on' : ''}" data-act="t15"></button>
+    </div>
+    <div class="set-row">
+      <div class="set-l"><b>В момент начала</b><small>Второе напоминание — ровно в эфир</small></div>
+      <button class="toggle ${S.calAt ? 'on' : ''}" data-act="tat"></button>
+    </div>
+    <div class="set-row">
+      <div class="set-l"><b>Часовой пояс</b><small>Сетки идут по Москве, приложение само переводит на её местное время</small></div>
+      <div class="seg"><button class="on">Авто</button></div>
+    </div>
+    <div class="set-row">
+      <div class="set-l"><b>Спортивные</b><small>Не показывать спорт — кроме «Титанов», они остаются</small></div>
+      <button class="toggle ${S.hideSport ? 'on' : ''}" data-act="hideSport"></button>
+    </div>
+    <div class="set-row">
+      <div class="set-l"><b>Мистика и экстрасенсы</b><small>Битвы экстрасенсов и подобное</small></div>
+      <button class="toggle ${(S.hideGenres || []).includes('mystic') ? 'on' : ''}" data-act="hideMystic"></button>
+    </div>
+  </div>
+
+  ${hiddenListHtml()}
+
+  <div class="h-row"><h2>Вид</h2></div>
+  <div class="card">
+    <div class="set-row">
+      <div class="set-l"><b>Тема</b><small>Тёмная мягче для глаз вечером</small></div>
+      <div class="seg">
+        <button class="${S.theme === 'dark' ? 'on' : ''}" data-act="th" data-th="dark">Тёмная</button>
+        <button class="${S.theme === 'light' ? 'on' : ''}" data-act="th" data-th="light">Светлая</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="h-row"><h2>Расписание</h2></div>
+  <div class="card">
+    <div class="set-row">
+      <div class="set-l"><b>Обновить сейчас</b><small>ТНТ — 10 дней вперёд, Пятница — сегодняшний день</small></div>
+      <button class="seg" data-act="refresh"><span class="on" style="padding:6px 10px;border-radius:8px;font-size:12px;font-weight:750">Обновить</span></button>
+    </div>
+    <div class="sync ${syncCls}"><i></i><span>${FEED_ERROR === 'offline' ? 'Офлайн — показана сохранённая программа' : FEED_ERROR === 'file' ? 'Открыто из файла — расписание не читается' : FEED_ERROR ? 'Нет связи с расписанием' : 'Обновлено ' + fresh}</span></div>
+  </div>
+
+  <div class="sh-note" style="margin-top:22px">
+    ЭФИР · ТНТ и Пятница<br>
+    Напоминания ставит Календарь iPhone — приложение может быть закрыто.
+  </div>
+  ${tabbar('more')}`;
+}
+
+/* список скрытых шоу с кнопкой «вернуть» */
+function hiddenListHtml() {
+  const cat = FEED ? FEED.catalog : {};
+  const un = S.unhide || [];
+  const nameOf = nt => {
+    const hit = Object.keys(cat).find(x => normTitle(cat[x].t) === nt);
+    return hit ? cat[hit].t : nt;
+  };
+
+  const list = [];
+  // скрытое по умолчанию
+  for (const nt of DEFAULT_HIDE) {
+    const tag = 'n:' + nt;
+    if (un.includes(tag) || S.hide.includes(tag)) continue;
+    list.push({ k: tag, t: nameOf(nt), def: true });
+  }
+  // скрытое вручную
+  for (const k of S.hide) {
+    if (k.startsWith('n:')) {
+      const nt = k.slice(2);
+      if (list.some(x => x.t === nameOf(nt))) continue;
+      list.push({ k, t: nameOf(nt) });
+    } else {
+      list.push({ k, t: cat[k] ? cat[k].t : k.replace(/^[a-z]+:t?:?/, '') });
+    }
+  }
+
+  if (!list.length) {
+    return `<div class="h-row"><h2>Не показывать</h2></div>
+      <div class="card"><div class="set-l"><small style="font-size:12.5px;color:var(--dim)">Пусто. В карточке шоу есть «Не показывать это шоу», если что-то не нравится.</small></div></div>`;
+  }
+  return `<div class="h-row"><h2>Не показывать</h2><span style="margin-left:auto;font-size:11.5px;color:var(--dim)">${list.length}</span></div>
+  <div class="card">
+    <div class="hidden-wrap">
+      ${list.map(x => `<span class="hchip">${esc(x.t)}<button data-act="unhide" data-key="${esc(x.k)}" data-title="${esc(x.t)}">вернуть</button></span>`).join('')}
+    </div>
+  </div>`;
+}
+
+/* ---------- шторка шоу ---------- */
+function sheetHtml(id) {
+  const s = FEED.shows.find(x => x.id === id);
+  if (!s) return '';
+  const meta = showMeta(s);
+  const now = Date.now();
+  const live = s._s.getTime() <= now && s._e.getTime() > now;
+  const mine = isMine(s);
+
+  // все ближайшие показы этого шоу
+  const key = showKey(s);
+  const slots = FEED.shows.filter(x => showKey(x) === key && x._e.getTime() > now - 36e5).slice(0, 4);
+
+  const rel = similarTo(key, 8);
+  const relHtml = rel.length ? `
+    <div class="h-row" style="margin-top:18px"><h2>Похожее</h2></div>
+    <div class="rel" style="margin:0 -16px;padding-left:16px;padding-right:16px">${rel.map(k => {
+      const c = FEED.catalog[k];
+      const nxt = nextOf(k, now);
+      return `<button class="rel-c" data-act="rel" data-key="${esc(k)}">
+        ${c.i ? `<div class="rel-bg" style="background-image:url('${esc(c.i)}')"></div>` : ''}
+        <div class="rel-f"></div>
+        <div class="rel-in"><div class="rel-t">${esc(c.t)}</div><div class="rel-w">${nxt ? shortDay(nxt._s) + ' ' + hm(nxt._s) : 'скоро'}</div></div>
+      </button>`;
+    }).join('')}</div>` : '';
+
+  return `<div class="grab"></div>
+  <div class="sh-h">
+    <div class="sh-poster" style="${meta.i ? `background-image:url('${esc(meta.i)}')` : ''}"></div>
+    <div class="sh-h-t">
+      <h3>${esc(showTitle(s))}</h3>
+      <p><span class="chdot" style="background:${CHANNEL_COLOR[s.c] || '#888'};margin-right:5px"></span>${esc(CHANNEL_NAME[s.c] || 'ТВ')} · ${esc(GENRE_HUMAN[meta.g] || 'ТВ')}${live ? ' · <span style="color:var(--pink);font-weight:750">сейчас в эфире</span>' : ''}</p>
+    </div>
+    <button class="btn fav ${mine ? 'on' : ''}" style="flex:none;width:42px;padding:0;height:42px" data-act="star" data-id="${esc(s.id)}" aria-label="В мои шоу">${icoStar()}</button>
+  </div>
+  ${meta.d ? `<p class="sh-desc">${esc(meta.d)}</p>` : ''}
+  <div class="sh-when">
+    ${slots.map(x => `<div class="slot">
+      <div class="slot-d">${x._s.getTime() <= now ? 'сейчас' : shortDay(x._s)}<small>${hm(x._s)}</small></div>
+      <div class="slot-t">${x.n ? esc(x.n) : esc((CHANNEL_NAME[x.c] || 'ТВ') + ' · ' + (GENRE_HUMAN[showMeta(x).g] || 'ТВ'))}</div>
+      <button class="slot-btn" data-act="cal" data-id="${esc(x.id)}">${icoCal()}напомнить</button>
+    </div>`).join('')}
+  </div>
+  <div class="sh-actions">
+    <button class="btn btn-main" data-act="cal" data-id="${esc(s.id)}">${icoCal()}Добавить в календарь</button>
+    <button class="btn" data-act="rel" data-key="${esc(key)}">Ещё похожие</button>
+  </div>
+  <div class="sh-actions" style="margin-top:8px">
+    <button class="btn" data-act="hide" data-key="${esc(key)}" data-title="${esc(showTitle(s))}" style="color:var(--dim)">Не показывать это шоу</button>
+  </div>
+  <div class="sh-note">Напоминание появится в Календаре iPhone. Приложение может быть закрыто — iOS всё равно предупредит.</div>
+  ${relHtml}`;
+}
+
+/* ---------- календарь (.ics) ---------- */
+function icsEscape(s) {
+  return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+}
+function icsDate(d) {
+  return d.getUTCFullYear() + P2(d.getUTCMonth() + 1) + P2(d.getUTCDate()) + 'T' + P2(d.getUTCHours()) + P2(d.getUTCMinutes()) + '00Z';
+}
+function makeIcs(id) {
+  const s = FEED.shows.find(x => x.id === id);
+  if (!s) return null;
+  const title = '📺 ' + showTitle(s) + (s.n ? ' · ' + s.n : '');
+  const desc = (showMeta(s).d || '') + '\n\nИз приложения ЭФИР';
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//EFIR//TV//RU',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    'UID:' + s.id + '@efir',
+    'DTSTAMP:' + icsDate(new Date()),
+    'DTSTART:' + icsDate(s._s),
+    'DTEND:' + icsDate(s._e),
+    'SUMMARY:' + icsEscape(title),
+    'DESCRIPTION:' + icsEscape(desc),
+    'LOCATION:' + icsEscape(CHANNEL_NAME[s.c] || 'ТВ'),
+    'BEGIN:VALARM',
+    'TRIGGER:-PT' + (S.cal15 ? '15M' : '0M'),
+    'ACTION:DISPLAY',
+    'DESCRIPTION:' + icsEscape(title),
+    'END:VALARM'
+  ];
+  if (S.cal15 && S.calAt) {
+    lines.push('BEGIN:VALARM', 'TRIGGER:-PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEscape(title), 'END:VALARM');
+  }
+  lines.push('END:VEVENT', 'END:VCALENDAR');
+  return lines.join('\r\n');
+}
+function addToCalendar(id) {
+  const ics = makeIcs(id);
+  if (!ics) return;
+  const s = FEED.shows.find(x => x.id === id);
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'efir-' + (s ? s.id.replace(/[:]/g, '-') : 'show') + '.ics';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+  toast('Файл открыт — нажмите «Добавить» в календаре');
+}
+
+/* ---------- иконки ---------- */
+function icoLogo() { return `<svg viewBox="0 0 24 24" fill="none" stroke="#1a1020" stroke-width="2.1"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="2.4" fill="#1a1020"/></svg>`; }
+function icoStar() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4.2l2.35 4.9 5.3.72-3.86 3.7.93 5.28L12 16.3l-4.72 2.5.93-5.28L4.35 9.82l5.3-.72z"/></svg>`; }
+function icoCal() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.6h17M8.4 3.2v3.6M15.6 3.2v3.6"/></svg>`; }
+function icoRefresh() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.6V8h-4.4"/></svg>`; }
+function icoBack() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>`; }
+function icoSun() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>`; }
+function icoMoon() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"/></svg>`; }
+function icoTv() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.8" y="7" width="18.4" height="13" rx="3"/><path d="M8 3.2l4 3.8 4-3.8"/></svg>`; }
+function icoSearch() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.6" cy="10.6" r="6.6"/><path d="M15.4 15.4l4.6 4.6"/></svg>`; }
+function icoHome() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.4 10.4L12 3.4l8.6 7"/><path d="M5.4 9.1V20h13.2V9.1"/></svg>`; }
+function icoList() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8.4 6.4h12M8.4 12h12M8.4 17.6h12"/><circle cx="3.9" cy="6.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="3.9" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="3.9" cy="17.6" r="1.1" fill="currentColor" stroke="none"/></svg>`; }
+function icoGear() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 3.2v2.1M12 18.7v2.1M20.8 12h-2.1M5.3 12H3.2M18.2 5.8l-1.5 1.5M7.3 16.7l-1.5 1.5M18.2 18.2l-1.5-1.5M7.3 7.3L5.8 5.8"/></svg>`; }
+
+function tabbar(active) {
+  const t = (v, label, icon) => `<button class="tab ${active === v ? 'on' : ''}" data-act="go" data-view="${v}">${icon}${label}</button>`;
+  return `<nav class="tabs">
+    ${t('home', 'Сейчас', icoHome())}
+    ${t('mine', 'Мои', icoStar())}
+    ${t('all', 'Сетка', icoList())}
+    ${t('more', 'Настройки', icoGear())}
+  </nav>`;
+}
+
+/* ---------- рендер ---------- */
+function render() {
+  const app = $('#app');
+  document.documentElement.setAttribute('data-theme', S.theme);
+  let html = '';
+  if (S.view === 'home') html = viewHome();
+  else if (S.view === 'mine') html = viewMine();
+  else if (S.view === 'all') html = viewAll();
+  else if (S.view === 'genre') html = viewGenre();
+  else html = viewMore();
+  app.innerHTML = html;
+  if (S.view === 'all') {
+    const q = $('#q');
+    if (q) q.addEventListener('input', () => filterAll(q.value));
+  }
+}
+
+function filterAll(text) {
+  const now = Date.now();
+  const t = (text || '').trim().toLowerCase();
+  const wrap = $('#allList');
+  if (!wrap) return;
+  const chFilter = S.chFilter || 'all';
+  const list = upcoming(now).filter(s =>
+    (chFilter === 'all' || s.c === chFilter) &&
+    (!t || showTitle(s).toLowerCase().includes(t) || (s.n || '').toLowerCase().includes(t))
+  );
+  if (!list.length) {
+    wrap.innerHTML = `<div class="empty">${icoSearch()}<p>Ничего не нашлось. Попробуйте другое слово.</p></div>`;
+    return;
+  }
+  const groups = groupByDay(list);
+  let body = '';
+  for (const dk of Object.keys(groups)) {
+    const arr = collapseRuns(groups[dk]);
+    body += `<div class="day-lbl"><h3>${esc(dayLabel(arr[0]._s))}</h3><span>${arr.length}</span><div class="gap"></div></div>`;
+    body += arr.map(s => trowHtml(s, now)).join('');
+  }
+  wrap.innerHTML = body;
+}
+
+/* ---------- обновление Пятницы прямо в приложении ---------- */
+/* У API Пятницы открыт CORS, поэтому её сегодняшнюю сетку можно подтягивать без сервера.
+   ТНТ так не умеет — его расписание приходит из feed.json (раз в сутки). */
+const FRI_GENRE = {
+  'ставканалюбовь': 'love', 'выживалити': 'adventure', 'выживалитилегендаальфа': 'adventure',
+  'выживалитинаследники': 'adventure', 'выживатьвместе': 'adventure', 'адскийшеф': 'reality',
+  'умнеевсех': 'talent', 'дикиеягодки': 'reality', 'русскийшеф': 'reality', 'наножах': 'reality',
+  'битвашефов': 'reality', 'кондитер': 'reality', 'пацанки': 'reality', 'хочунапятницу': 'talent',
+  'фабриказвезд': 'talent', 'новыетанцы': 'talent', 'полнаяпосадка': 'reality',
+  'секретынакухне': 'reality', 'пятницаnews': 'news', 'комиссаррекс': 'series'
+};
+function friGenre(t) {
+  const nt = normTitle(t);
+  if (FRI_GENRE[nt]) return FRI_GENRE[nt];
+  if (/^(ставка|любов)/.test(nt)) return 'love';
+  if (/выжив/.test(nt)) return 'adventure';
+  return 'other';
+}
+async function refreshFriday() {
+  try {
+    const r = await fetch('https://friday.ru/api/schedule/day', { headers: { Accept: 'application/json' } });
+    if (!r.ok) return false;
+    const j = await r.json();
+    const html = (j && j.data && j.data.results) || '';
+    if (!html) return false;
+
+    const items = [];
+    const parts = html.split('tvprogram-list__item');
+    for (const p of parts) {
+      const sm = p.match(/data-timestamp-start="(\d+)"/);
+      const em = p.match(/data-timestamp-end="(\d+)"/);
+      const tm = p.match(/episode__title _schedule">([^<]+)</);
+      if (!sm || !tm) continue;
+      const lm = p.match(/project-slide__label">([^<]+)</);
+      const im = p.match(/data-src="([^"]+)"/);
+      const start = new Date(+sm[1]);
+      const end = em ? new Date(+em[1]) : new Date(+sm[1] + 30 * 6e4);
+      const title = tm[1].trim().replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+      const nt = normTitle(title);
+      items.push({
+        id: 'fri-' + start.toISOString().slice(0, 16).replace(/[:T]/g, '-') + '-' + nt,
+        c: 'fri',
+        s: start.toISOString(),
+        e: end.toISOString(),
+        t: title,
+        g: friGenre(title),
+        n: lm ? lm[1].trim() : '',
+        k: 'fri:t:' + nt,
+        _img: im ? im[1] : ''
+      });
+    }
+    if (!items.length || !FEED) return false;
+
+    // заменяем «сегодняшние» показы Пятницы, остальное (ТНТ и другие дни) не трогаем
+    const todayKey = dayKey(new Date());
+    const keep = FEED.shows.filter(s => {
+      if (s.c !== 'fri') return true;
+      const mine = items.some(i => i.id === s.id);
+      return mine ? false : dayKey(s._s) !== todayKey && dayKey(s._s) !== dayKey(new Date(Date.now() + 864e5));
+    });
+    for (const it of items) {
+      it._s = new Date(it.s);
+      it._e = new Date(it.e);
+      if (!FEED.catalog[it.k]) FEED.catalog[it.k] = { t: it.t, g: it.g, d: '', i: it._img || '' };
+      keep.push(it);
+    }
+    keep.sort((a, b) => a._s - b._s);
+    FEED.shows = keep;
+    FEED.friLive = Date.now();
+    return true;
+  } catch (e) { return false; }
+}
+
+/* ---------- обновление счётчиков ---------- */
+function tick() {
+  if (S.view !== 'home') return;
+  const el = $('#countNum');
+  if (!el) return;
+  const now = Date.now();
+  const next = heroShow(now);
+  if (!next) return;
+  const live = next._s.getTime() <= now;
+  const left = live ? next._e.getTime() - now : next._s.getTime() - now;
+  const html = gapHtml(Math.max(0, left), live);
+  if (el.innerHTML !== html) el.innerHTML = html;
+  const bar = $('.count-bar i');
+  if (bar && live) bar.style.width = Math.min(100, ((now - next._s.getTime()) / (next._e.getTime() - next._s.getTime())) * 100).toFixed(1) + '%';
+}
+
+/* ---------- шторка ---------- */
+function openSheet(id) {
+  SHEET_KEY = id;
+  const html = sheetHtml(id);
+  if (!html) return;
+  $('#sheet').innerHTML = html;
+  $('#sheet').classList.add('on');
+  $('#scrim').classList.add('on');
+}
+function closeSheet() {
+  $('#sheet').classList.remove('on');
+  $('#scrim').classList.remove('on');
+  SHEET_KEY = null;
+}
+
+/* ---------- тост ---------- */
+let toastT = null;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('on'), 2600);
+}
+
+/* ---------- мои шоу ---------- */
+function toggleStar(id) {
+  const s = FEED && FEED.shows.find(x => x.id === id);
+  if (!s) return;
+  const k = showKey(s);
+  const idx = S.mine.findIndex(m => m.k === k);
+  const mark = () => { render(); if (SHEET_KEY) openSheet(SHEET_KEY); };
+  if (idx >= 0) {
+    S.mine.splice(idx, 1);
+    S.favTitles = S.favTitles.filter(x => x !== k);
+    save(); mark(); toast('Убрано из моих шоу');
+  } else {
+    S.mine.push({ k, t: showTitle(s) });
+    S.favTitles.push(k);
+    save(); mark(); toast('Добавлено в мои шоу');
+  }
+}
+function addMine(k, t) {
+  if (!S.mine.some(m => m.k === k)) {
+    S.mine.push({ k, t });
+    if (!S.favTitles.includes(k)) S.favTitles.push(k);
+    save(); render(); toast('«' + t + '» в моих шоу');
+  }
+}
+function unstar(k, t) {
+  S.mine = S.mine.filter(m => !(m.k === k) && !(normTitle(m.t) === normTitle(t)));
+  S.favTitles = S.favTitles.filter(x => x !== k);
+  save(); render();
+}
+
+/* ---------- обработчик нажатий ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) {
+    if (e.target.id === 'scrim') closeSheet();
+    return;
+  }
+  const act = el.dataset.act;
+  const stop = () => { e.stopPropagation(); e.preventDefault(); };
+
+  if (act === 'chf') {
+    stop();
+    S.chFilter = el.dataset.ch;
+    save(); render(); return;
+  }
+  if (act === 'go') { stop(); S.view = el.dataset.view; S.q = ''; save(); render(); window.scrollTo(0, 0); return; }
+  if (act === 'gcat') { stop(); S.genre = el.dataset.g; S.view = 'genre'; save(); render(); window.scrollTo(0, 0); return; }
+  if (act === 'open') { stop(); if (el.dataset.id) { openSheet(el.dataset.id); } return; }
+  if (act === 'star') { stop(); e.stopPropagation(); toggleStar(el.dataset.id); return; }
+  if (act === 'cal') { stop(); addToCalendar(el.dataset.id); return; }
+  if (act === 'unstar') { stop(); unstar(el.dataset.key, el.dataset.title); return; }
+  if (act === 'add') { stop(); addMine(el.dataset.key, el.dataset.title); return; }
+  if (act === 'rel') {
+    stop();
+    const k = el.dataset.key;
+    const nxt = nextOf(k);
+    if (nxt) openSheet(nxt.id);
+    else toast('Сейчас в сетке этого шоу нет');
+    return;
+  }
+  if (act === 'day') {
+    stop();
+    const dk = el.dataset.day;
+    const list = upcoming().filter(s => dayKey(s._s) === dk);
+    showDaySheet(list);
+    return;
+  }
+  if (act === 'refresh') {
+    stop();
+    if (window.__EFIR_FEED__) {
+      toast('Это автономная версия — расписание внутри файла');
+      return;
+    }
+    toast('Обновляю расписание…');
+    Promise.all([loadFeed(true), refreshFriday()]).then(([feedOk, friOk]) => {
+      if (feedOk || friOk) {
+        render();
+        toast(friOk ? 'Расписание обновлено, Пятница — свежая' : 'Расписание обновлено');
+      } else {
+        toast('Не удалось обновить. Нужен интернет.');
+      }
+    });
+    return;
+  }
+  if (act === 'theme') { stop(); S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); render(); return; }
+  if (act === 'th') { stop(); S.theme = el.dataset.th; save(); render(); return; }
+  if (act === 't15') { stop(); S.cal15 = !S.cal15; save(); render(); return; }
+  if (act === 'tat') { stop(); S.calAt = !S.calAt; save(); render(); return; }
+  if (act === 'hideSport') {
+    stop();
+    S.hideSport = !S.hideSport;
+    save(); render(); return;
+  }
+  if (act === 'hideMystic') {
+    stop();
+    const has = (S.hideGenres || []).includes('mystic');
+    S.hideGenres = has ? S.hideGenres.filter(g => g !== 'mystic') : (S.hideGenres || []).concat('mystic');
+    save(); render(); return;
+  }
+  if (act === 'unhide') {
+    stop();
+    const k = el.dataset.key;
+    S.hide = S.hide.filter(x => x !== k);
+    if (k.startsWith('n:')) {
+      S.unhide = (S.unhide || []).filter(x => x !== k).concat(k);
+    }
+    save(); render(); toast('«' + el.dataset.title + '» снова в сетке');
+    return;
+  }
+  if (act === 'unwant') {
+    stop();
+    const t = el.dataset.title;
+    S.want = S.want.filter(w => normTitle(w) !== normTitle(t));
+    save(); render(); return;
+  }
+  if (act === 'wantAdd') {
+    stop();
+    const inp = $('#wantInput');
+    const v = inp ? inp.value.trim() : '';
+    if (!v) { if (inp) inp.focus(); return; }
+    if (!S.want.some(w => normTitle(w) === normTitle(v))) S.want.push(v);
+    save(); render();
+    toast('«' + v + '» — ждём премьеру');
+    return;
+  }
+  if (act === 'hide') {
+    stop();
+    const title = el.dataset.title;
+    const tag = 'n:' + normTitle(title);
+    if (!S.hide.includes(tag)) S.hide.push(tag);
+    save(); closeSheet(); render();
+    toast('«' + title + '» больше не показываю');
+    return;
+  }
+});
+
+function showDaySheet(list) {
+  const now = Date.now();
+  $('#sheet').innerHTML = `<div class="grab"></div>
+    <div class="sh-h"><div class="sh-h-t"><h3>${esc(dayLabel(list[0]._s))}</h3><p>${list.length} ${plural(list.length, 'передача', 'передачи', 'передач')}</p></div></div>
+    ${list.map(s => trowHtml(s, now)).join('')}`;
+  $('#sheet').classList.add('on');
+  $('#scrim').classList.add('on');
+  SHEET_KEY = null;
+}
+
+/* ---------- старт ---------- */
+async function boot() {
+  const ok = await loadFeed(false);
+  if (!ok) { render(); return; }
+  render();
+  clearInterval(TICK);
+  TICK = setInterval(tick, 1000);
+
+  // отметка о новом расписании
+  if (FEED.generated && S.seenUpdate !== FEED.generated) {
+    S.seenUpdate = FEED.generated;
+    save();
+  }
+
+  // Пятница отдаёт сегодняшнюю сетку напрямую — подтянем тихо, если давно не обновляли
+  if (!window.__EFIR_FEED__) {
+    const last = S.friAt || 0;
+    if (Date.now() - last > 3 * 36e5) {
+      refreshFriday().then(got => {
+        if (got) { S.friAt = Date.now(); save(); render(); }
+      });
+    }
+  }
+}
+document.addEventListener('DOMContentLoaded', boot);
+if (document.readyState !== 'loading') boot();
+
+</script>
+<script>
+// service worker только для сайта (в автономном файле его нет)
+if ('serviceWorker' in navigator && !window.__EFIR_FEED__ && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
