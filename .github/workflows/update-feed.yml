@@ -1,0 +1,40 @@
+name: Обновить расписание ЭФИР
+
+on:
+  schedule:
+    - cron: '20 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  feed:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Собрать feed.json
+        shell: pwsh
+        run: |
+          ./update-feed.ps1
+
+      - name: Проверить данные
+        shell: pwsh
+        run: |
+          $f = Get-Content -Raw -Encoding UTF8 ./feed.json | ConvertFrom-Json
+          Write-Host "передач: $($f.shows.Count)"
+          if ($f.shows.Count -lt 50) { throw "Слишком мало передач" }
+
+      - name: Закоммитить
+        shell: pwsh
+        run: |
+          git config user.name  "efir-bot"
+          git config user.email "efir-bot@users.noreply.github.com"
+          git add feed.json
+          if (git diff --cached --quiet) {
+            Write-Host "Изменений нет"
+          } else {
+            git commit -m "Расписание на $(Get-Date -Format 'yyyy-MM-dd')"
+            git push
+          }
